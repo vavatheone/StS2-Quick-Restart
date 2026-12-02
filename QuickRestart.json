@@ -1,17 +1,12 @@
-﻿{
+{
   "id": "QuickRestart",
   "name": "Quick Restart",
   "author": "erasels",
-  "description": "Provides a button that allows for quickly save&loading a room, undoing any actions taken since entering.",
-  "version": "v2.0.0",
-  "min_game_version": "0.107.0",
-  "has_pck": true,
+  "description": "Adds a button to the single-player pause menu that reloads the room from the last autosave.",
+  "version": "v3.0.0",
+  "min_game_version": "0.111.1",
+  "has_pck": false,
   "has_dll": true,
-  "dependencies": [
-    {
-      "id": "BaseLib",
-      "min_version": "3.4.5"
-    }
-  ],
+  "dependencies": [],
   "affects_gameplay": false
 }

@@ -1,25 +1,17 @@
-using BaseLib.Config;
-using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
 
 namespace QuickRestart.QuickRestartCode;
 
-//You're recommended but not required to keep all your code in this package and all your assets in the QuickRestart folder.
 [ModInitializer(nameof(Initialize))]
-public partial class MainFile : Node
+public static class MainFile
 {
-    public const string ModId = "QuickRestart"; //At the moment, this is used only for the Logger and harmony names.
-
-    public static MegaCrit.Sts2.Core.Logging.Logger Logger { get; } =
-        new(ModId, MegaCrit.Sts2.Core.Logging.LogType.Generic);
+    private const string ModId = "QuickRestart";
+    internal static Logger Logger { get; } = new(ModId, LogType.Generic);
 
     public static void Initialize()
     {
-        ModConfigRegistry.Register(ModId, new Config());
-
-        Harmony harmony = new(ModId);
-
-        harmony.PatchAll();
+        new Harmony(ModId).PatchAll(typeof(MainFile).Assembly);
     }
 }

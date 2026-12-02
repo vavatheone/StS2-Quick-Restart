@@ -1,16 +1,21 @@
 # Quick Restart
-Mod for quickly reloading rooms in Slay the Spire 2 for the classic save scumming experience. Supports both english and simplified chinese.
 
-## Usage
-When opening the pause screen (escape) there will be a new button "Restart Room" that will reload the current room and undo everything since the last auto save. Additionally, you can hold down the restart key (R by default but can be rebound in mod config) for a configurable amount of time to restart,
+Adds **Restart Room** to the pause menu in single-player Slay the Spire 2. It reloads the last autosave, so actions since that save are lost. The button is available when an active run has a save. It supports English and Simplified Chinese.
 
-This can be used to undo event choices or combats as long as they're not completed already.
+## Install
 
-## Configuration  
-In the mod config menu from BaseLib you can configure the following things:
-- How long to hold the restart key before restart
-- Whether to show the radial indicator while the button is held down
-- Rebinding the restart key
+1. In Steam, open Slay the Spire 2's **Manage → Browse local files**.
+2. Extract the `QuickRestart` folder from the zip into the game's `mods` folder. Create `mods` if it is missing. The folder should contain `QuickRestart.dll` and `QuickRestart.json`.
+3. If you have another Quick Restart installation, remove its old files from `mods` or disable its Workshop entry. Enable Quick Restart in the game's Mods menu and restart when prompted.
 
-## Installation
-Use the steamworkshop to install this mod, the releases are outdated.
+The mod targets the v0.111.1 main release and uses only the libraries shipped with the game.
+
+## Build
+
+Use the .NET 9 SDK and your Steam installation of Slay the Spire 2.
+
+```sh
+dotnet build QuickRestart.csproj -c Release
+```
+
+If Steam is installed in a custom location, set `-p:Sts2Path="/path/to/Slay the Spire 2"`. You can also set `-p:Sts2DataDir="/path/to/data_sts2_windows_x86_64"` (use the platform-specific folder containing `sts2.dll`). Copy `QuickRestart.dll` and `QuickRestart.json` from `bin/Release/net9.0/` to `mods/QuickRestart/`.
